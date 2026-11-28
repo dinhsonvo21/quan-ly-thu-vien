@@ -308,7 +308,7 @@ final class DieuKhien extends DieuKhienCoSo
         $this->chuyenHuong('/dang-nhap');
     }
 
-    /** Đăng nhập giả để xem giao diện: /dev/dang-nhap-nhanh/ban_doc | thu_thu | quan_tri */
+        /** Đăng nhập giả để xem giao diện: /dev/dang-nhap-nhanh/ban_doc | thu_thu | quan_tri */
     public function dangNhapNhanh(string $vaiTro): void
     {
         if (!CauHinh::lay('ung-dung', 'che_do_go_loi', false)) {
@@ -322,7 +322,21 @@ final class DieuKhien extends DieuKhienCoSo
         if (!isset($mau[$vaiTro])) {
             TrangLoi::hien(404);
         }
-        PhienLamViec::dangNhap($mau[$vaiTro] + ['vai_tro' => $vaiTro]);
+        $nguoiDung = $mau[$vaiTro];
+
+        // Ưu tiên thông tin thật trong CSDL để tên không bị lệch sau khi sửa hồ sơ.
+        try {
+            $thuc = \ChucNang\HoSo\MoHinh::layHoSo($nguoiDung['id']);
+        } catch (\Throwable) {
+            $thuc = null;   // chưa có CSDL / chưa có user -> dùng dữ liệu mẫu
+        }
+        if ($thuc !== null) {
+            $nguoiDung['ma']     = (string) $thuc['ma_nguoi_dung'];
+            $nguoiDung['ho_ten'] = (string) $thuc['ho_ten'];
+            $nguoiDung['email']  = (string) $thuc['email'];
+        }
+
+        PhienLamViec::dangNhap($nguoiDung + ['vai_tro' => $vaiTro]);
         $this->chuyenHuong($vaiTro === VAI_TRO_BAN_DOC ? '/' : '/quan-tri');
     }
 }
