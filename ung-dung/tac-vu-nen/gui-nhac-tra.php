@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * (Tuỳ chọn) Mỗi ngày gửi email nhắc các phiếu mượn quá hạn / sắp đến hạn.
+ * Mỗi ngày gửi email nhắc các phiếu mượn quá hạn.
  * Chạy 1 lần/ngày bằng Task Scheduler hoặc cron, giống huy-dat-cho-qua-han.php.
  */
 if (PHP_SAPI !== 'cli') {
@@ -11,10 +11,17 @@ if (PHP_SAPI !== 'cli') {
 }
 require dirname(__DIR__) . '/loi/khoi-dong.php';
 
-// TODO (Trạng): foreach (TongQuan\MoHinh::phieuQuaHan() as $phieu) ChucNang\TongQuan\GuiEmail::nhacTraSach($phieu['id']);
-echo "Chưa cài đặt.\n";
+$ds = ChucNang\TongQuan\MoHinh::phieuQuaHan();
+$thanhCong = 0;
+$thatBai = 0;
 
-foreach (ChucNang\TongQuan\MoHinh::phieuQuaHan() as $phieu) {
-    ChucNang\TongQuan\GuiEmail::nhacTraSach($phieu['id']);
+foreach ($ds as $phieu) {
+    if (ChucNang\TongQuan\GuiEmail::nhacTraSach($phieu['id'])) {
+        $thanhCong++;
+    } else {
+        $thatBai++;
+        echo "Không gửi được: PM-{$phieu['id']} ({$phieu['email']})\n";
+    }
 }
-echo "Đã xử lý nhắc trả.\n";
+
+echo date('Y-m-d H:i:s') . " — quá hạn: " . count($ds) . ", gửi được: {$thanhCong}, lỗi: {$thatBai}\n";
