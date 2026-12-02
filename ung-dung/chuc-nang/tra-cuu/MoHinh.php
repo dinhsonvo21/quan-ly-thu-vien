@@ -32,16 +32,18 @@ final class MoHinh
         $q = trim((string) ($boLoc['q'] ?? ''));
         if ($q !== '') {
             $tuKhoa = '%' . $q . '%';
-            $dieuKien[] = '(b.ten_sach LIKE :tu_khoa_ten
-                             OR b.tac_gia LIKE :tu_khoa_tac_gia
-                             OR LOWER(b.ma_sach) LIKE LOWER(:tu_khoa_ma_sach)
-                             OR b.isbn LIKE :tu_khoa_isbn
-                             OR EXISTS (
-                                 SELECT 1
-                                 FROM book_copies bc
-                                 WHERE bc.sach_id = b.id
-                                   AND bc.ma_ban_sao LIKE :tu_khoa_ma_ban_sao
-                             ))';
+            $dieuKienTimKiem = [
+                'b.ten_sach LIKE :tu_khoa_ten',
+                'b.tac_gia LIKE :tu_khoa_tac_gia',
+                'LOWER(b.ma_sach) LIKE LOWER(:tu_khoa_ma_sach)',
+                'b.isbn LIKE :tu_khoa_isbn',
+                'EXISTS (
+                    SELECT 1
+                    FROM book_copies bc
+                    WHERE bc.sach_id = b.id
+                      AND bc.ma_ban_sao LIKE :tu_khoa_ma_ban_sao
+                )',
+            ];
             $thamSo = [
                 'tu_khoa_ten' => $tuKhoa,
                 'tu_khoa_tac_gia' => $tuKhoa,
@@ -49,6 +51,13 @@ final class MoHinh
                 'tu_khoa_isbn' => $tuKhoa,
                 'tu_khoa_ma_ban_sao' => $tuKhoa,
             ];
+
+            $tuKhoaBoGach = str_replace('-', '', $q);
+            if ($tuKhoaBoGach !== '') {
+                $dieuKienTimKiem[] = "LOWER(REPLACE(b.ma_sach, '-', '')) LIKE LOWER(:tu_khoa_bo_gach)";
+                $thamSo['tu_khoa_bo_gach'] = '%' . $tuKhoaBoGach . '%';
+            }
+            $dieuKien[] = '(' . implode(' OR ', $dieuKienTimKiem) . ')';
         }
 
         $theLoai = trim((string) ($boLoc['the_loai'] ?? ''));
