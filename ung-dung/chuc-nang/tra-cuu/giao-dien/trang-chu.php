@@ -26,7 +26,7 @@ foreach (['q', 'the_loai', 'loai_tai_lieu', 'trang_thai', 'sap_xep'] as $tenTham
     <p style="margin:0 0 22px; color:var(--chu-phu)">Tìm kiếm sách, tài liệu và giáo trình phục vụ học tập và nghiên cứu.</p>
 
     <form action="<?= e(url('/')) ?>#danh-muc" method="get" style="display:flex; gap:10px; max-width:760px">
-        <input name="q" type="search" value="<?= e($q) ?>" placeholder="Tên sách, tác giả hoặc mã ISBN..." aria-label="Từ khóa tìm kiếm" style="flex:1">
+        <input name="q" type="search" value="<?= e($q) ?>" placeholder="Tên sách, tác giả, mã sách hoặc mã ISBN..." aria-label="Từ khóa tìm kiếm" style="flex:1">
         <button class="nut" type="submit">Tìm kiếm sách</button>
     </form>
 </section>

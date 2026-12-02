@@ -27,10 +27,9 @@ $chiSoNoiQuy = [
 ];
 ?>
 <div class="noi-quy">
-    <header class="noi-quy-banner">
-        <p class="noi-quy-nhan">QNU LIBRARY <span aria-hidden="true">•</span> QUY ĐỊNH CHUNG</p>
-        <h1>Nội quy &amp; Quy định Thư viện</h1>
-        <p class="noi-quy-mo-ta">Cùng gìn giữ nguồn tri thức chung bằng việc sử dụng tài liệu đúng hạn, đúng cách và có trách nhiệm.</p>
+    <header class="noi-quy-tieu-de">
+        <h1>Nội quy thư viện</h1>
+        <p class="noi-quy-mo-ta">Quy định chung áp dụng cho bạn đọc khi tra cứu, đặt giữ chỗ và mượn trả tài liệu.</p>
     </header>
 
     <section class="noi-quy-chi-so" aria-label="Các quy định chính">

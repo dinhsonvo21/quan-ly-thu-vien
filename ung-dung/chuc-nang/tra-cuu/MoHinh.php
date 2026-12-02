@@ -31,27 +31,40 @@ final class MoHinh
 
         $q = trim((string) ($boLoc['q'] ?? ''));
         if ($q !== '') {
-            $dieuKien[] = '(b.ten_sach LIKE ? OR b.tac_gia LIKE ? OR b.isbn LIKE ?)';
             $tuKhoa = '%' . $q . '%';
-            $thamSo[] = $tuKhoa;
-            $thamSo[] = $tuKhoa;
-            $thamSo[] = $tuKhoa;
+            $dieuKien[] = '(b.ten_sach LIKE :tu_khoa_ten
+                             OR b.tac_gia LIKE :tu_khoa_tac_gia
+                             OR LOWER(b.ma_sach) LIKE LOWER(:tu_khoa_ma_sach)
+                             OR b.isbn LIKE :tu_khoa_isbn
+                             OR EXISTS (
+                                 SELECT 1
+                                 FROM book_copies bc
+                                 WHERE bc.sach_id = b.id
+                                   AND bc.ma_ban_sao LIKE :tu_khoa_ma_ban_sao
+                             ))';
+            $thamSo = [
+                'tu_khoa_ten' => $tuKhoa,
+                'tu_khoa_tac_gia' => $tuKhoa,
+                'tu_khoa_ma_sach' => $tuKhoa,
+                'tu_khoa_isbn' => $tuKhoa,
+                'tu_khoa_ma_ban_sao' => $tuKhoa,
+            ];
         }
 
         $theLoai = trim((string) ($boLoc['the_loai'] ?? ''));
         if ($theLoai !== '') {
             if (ctype_digit($theLoai)) {
-                $dieuKien[] = 'c.id = ?';
+                $dieuKien[] = 'c.id = :the_loai';
             } else {
-                $dieuKien[] = 'c.ten_the_loai = ?';
+                $dieuKien[] = 'c.ten_the_loai = :the_loai';
             }
-            $thamSo[] = $theLoai;
+            $thamSo['the_loai'] = $theLoai;
         }
 
         $loaiTaiLieu = trim((string) ($boLoc['loai_tai_lieu'] ?? ''));
         if ($loaiTaiLieu !== '') {
-            $dieuKien[] = 'b.loai_tai_lieu = ?';
-            $thamSo[] = $loaiTaiLieu;
+            $dieuKien[] = 'b.loai_tai_lieu = :loai_tai_lieu';
+            $thamSo['loai_tai_lieu'] = $loaiTaiLieu;
         }
 
         $trangThai = trim((string) ($boLoc['trang_thai'] ?? ''));
@@ -82,8 +95,8 @@ final class MoHinh
         };
 
         $thamSoDanhSach = $thamSo;
-        $thamSoDanhSach[] = $soLuongMoiTrang;
-        $thamSoDanhSach[] = ($trang - 1) * $soLuongMoiTrang;
+        $thamSoDanhSach['gioi_han'] = $soLuongMoiTrang;
+        $thamSoDanhSach['bo_qua'] = ($trang - 1) * $soLuongMoiTrang;
 
         $danhSach = CoSoDuLieu::truyVan(
             'SELECT b.id, b.ma_sach, b.isbn, b.ten_sach, b.tac_gia,
@@ -100,7 +113,7 @@ final class MoHinh
              INNER JOIN categories c ON c.id = b.the_loai_id
              WHERE ' . $where . '
              ORDER BY ' . $orderBy . '
-             LIMIT ? OFFSET ?',
+             LIMIT :gioi_han OFFSET :bo_qua',
             $thamSoDanhSach
         )->fetchAll();
 

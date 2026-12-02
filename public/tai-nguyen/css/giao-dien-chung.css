@@ -84,9 +84,8 @@ input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var
 input:focus, select:focus, textarea:focus { border-color: #2563eb; outline: 0; box-shadow: 0 0 0 3px rgba(37, 99, 235, .15); }
 
 .noi-quy { max-width: 1120px; margin: 0 auto; }
-.noi-quy-banner { padding: 32px 36px; border: 1px solid #dbeafe; border-radius: 12px; background: linear-gradient(115deg, #eff6ff 0%, #fff 78%); }
-.noi-quy-nhan { margin: 0 0 10px; color: var(--nhan); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
-.noi-quy-banner h1 { margin: 0 0 10px; color: #172554; font-size: clamp(28px, 4vw, 38px); }
+.noi-quy-tieu-de { text-align: left; }
+.noi-quy-tieu-de h1 { margin: 0 0 8px; color: #172554; font-size: clamp(28px, 4vw, 38px); }
 .noi-quy-mo-ta { max-width: 680px; margin: 0; color: var(--chu-phu); font-size: 15px; }
 .noi-quy-chi-so { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
 .noi-quy-the-chi-so { min-width: 0; padding: 20px; border: 1px solid var(--vien); border-radius: 12px; background: #fff; box-shadow: 0 2px 8px rgba(15, 23, 42, .025); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
@@ -130,7 +129,6 @@ input:focus, select:focus, textarea:focus { border-color: #2563eb; outline: 0; b
     .noi-quy-chi-so { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
-    .noi-quy-banner { padding: 26px 22px; }
     .noi-quy-chi-so, .noi-quy-chi-tiet { grid-template-columns: minmax(0, 1fr); }
     .noi-quy-the-chi-so, .noi-quy-the { padding: 20px; }
     .noi-quy-chi-so-nhan { min-height: 0; }

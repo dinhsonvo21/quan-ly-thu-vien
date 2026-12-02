@@ -2,7 +2,7 @@
 $duLieu = $duLieu ?? ['email' => ''];
 $loi = $loi ?? [];
 ?>
-<section style="max-width:1050px; margin:12px auto 28px; display:grid; grid-template-columns:minmax(0,1fr) minmax(360px,440px); gap:56px; align-items:center">
+<section class="dang-nhap-bo-cuc" style="max-width:1050px; min-height:520px; margin:12px auto 28px; display:grid; grid-template-columns:minmax(0,1fr) minmax(360px,440px); gap:56px; align-items:center">
     <div style="min-width:0">
         <h1 style="margin:0 0 14px; font-size:36px">Chào mừng bạn quay lại thư viện.</h1>
         <p style="margin:0 0 28px; max-width:520px; color:var(--chu-phu)">Hành trình đọc sách của bạn tiếp tục tại đây. Đăng nhập để quản lý lịch sử mượn, đặt giữ chỗ và tiếp tục khám phá.</p>
@@ -21,7 +21,7 @@ $loi = $loi ?? [];
         <p style="margin:18px 0 0; text-align:center; color:var(--chu-phu); font-size:13px">Luôn có những câu chuyện hay chờ đón bạn trên kệ sách.</p>
     </div>
 
-    <div style="border:1px solid var(--vien); border-radius:10px; background:var(--nen); padding:32px; box-shadow:0 8px 24px rgba(0,0,0,.04)">
+    <div style="width:100%; border:1px solid var(--vien); border-radius:10px; background:var(--nen); padding:32px; box-shadow:0 8px 24px rgba(0,0,0,.04)">
         <h2 style="margin:0 0 6px">Đăng nhập vào tài khoản</h2>
         <p style="margin:0 0 18px; color:var(--chu-phu); font-size:14px">Nhập email và mật khẩu mà bạn đã đăng ký.</p>
 
@@ -33,7 +33,7 @@ $loi = $loi ?? [];
             <?= csrf_field() ?>
 
             <label for="email">Địa chỉ Email</label>
-            <input id="email" name="email" type="email" value="<?= e($duLieu['email'] ?? '') ?>" placeholder="you@example.com" autocomplete="email" required>
+            <input id="email" name="email" type="email" value="<?= e($duLieu['email'] ?? '') ?>" placeholder="Nhập địa chỉ email của bạn" autocomplete="email" required>
             <?php if (isset($loi['email'])): ?>
                 <p class="thong-bao-loi" role="alert" style="margin:6px 0 0"><?= e($loi['email']) ?></p>
             <?php endif; ?>
@@ -75,6 +75,7 @@ $loi = $loi ?? [];
 @media (max-width: 820px) {
     section > div:first-child { text-align: center; }
     section[style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
+    .dang-nhap-bo-cuc { min-height:0; }
 }
 </style>
 
@@ -87,14 +88,3 @@ document.getElementById('hien_an_mat_khau').addEventListener('click', function (
     this.setAttribute('aria-pressed', dangHien ? 'true' : 'false');
 });
 </script>
-
-<?php if (\Loi\CauHinh::lay('ung-dung', 'che_do_go_loi', false)): ?>
-    <section class="khoi" style="margin-top:24px">
-        <strong>Chế độ phát triển — đăng nhập nhanh để xem thử giao diện:</strong>
-        <p>
-            <a class="nut nut-vien" href="<?= e(url('/dev/dang-nhap-nhanh/ban_doc')) ?>">Bạn đọc</a>
-            <a class="nut nut-vien" href="<?= e(url('/dev/dang-nhap-nhanh/thu_thu')) ?>">Thủ thư</a>
-            <a class="nut nut-vien" href="<?= e(url('/dev/dang-nhap-nhanh/quan_tri')) ?>">Quản trị viên</a>
-        </p>
-    </section>
-<?php endif; ?>

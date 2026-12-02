@@ -73,7 +73,7 @@ $loi = $loi ?? [];
             </div>
 
             <label for="email">Địa chỉ Email</label>
-            <input id="email" name="email" type="email" placeholder="you@example.com" value="<?= e($duLieu['email'] ?? '') ?>" autocomplete="email" required>
+            <input id="email" name="email" type="email" placeholder="Nhập địa chỉ email của bạn" value="<?= e($duLieu['email'] ?? '') ?>" autocomplete="email" required>
             <?php if (isset($loi['email'])): ?>
                 <p class="thong-bao-loi" role="alert" style="font-size:13px; margin:4px 0 0;"><?= e($loi['email']) ?></p>
             <?php endif; ?>

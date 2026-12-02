@@ -10,7 +10,7 @@ $loi = $loi ?? [];
         <?= csrf_field() ?>
 
         <label for="email">Địa chỉ Email</label>
-        <input id="email" name="email" type="email" value="<?= e($duLieu['email'] ?? '') ?>" placeholder="you@example.com" autocomplete="email" required>
+        <input id="email" name="email" type="email" value="<?= e($duLieu['email'] ?? '') ?>" placeholder="Nhập địa chỉ email của bạn" autocomplete="email" required>
         <?php if (isset($loi['email'])): ?>
             <p class="thong-bao-loi" role="alert" style="margin:6px 0 0"><?= e($loi['email']) ?></p>
         <?php endif; ?>

@@ -29,7 +29,7 @@ final class Sach
         $tuKhoa = trim((string) ($boLoc['tu_khoa'] ?? ''));
         if ($tuKhoa !== '') {
             $mau = '%' . str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $tuKhoa) . '%';
-            $dieuKien[] = '(b.ten_sach LIKE :k1 OR b.ma_sach LIKE :k2 OR b.tac_gia LIKE :k3 OR b.isbn LIKE :k4)';
+            $dieuKien[] = '(b.ten_sach LIKE :k1 OR LOWER(b.ma_sach) LIKE LOWER(:k2) OR b.tac_gia LIKE :k3 OR b.isbn LIKE :k4)';
             $tham += ['k1' => $mau, 'k2' => $mau, 'k3' => $mau, 'k4' => $mau];
         }
         if ((int) ($boLoc['the_loai_id'] ?? 0) > 0) {

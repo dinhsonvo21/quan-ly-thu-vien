@@ -143,7 +143,7 @@ final class DieuKhien extends DieuKhienCoSo
     /** @param array<string, mixed> $tk */
     private function laChinhMinh(array $tk): bool
     {
-        // So theo mã người dùng (đăng nhập nhanh ở chế độ dev dùng id giả); thiếu mã thì so theo id.
+        // So theo mã người dùng; nếu một bản ghi thiếu mã thì so theo ID phiên đăng nhập.
         $hienTai = PhienLamViec::nguoiDung() ?? [];
         $ma = (string) ($hienTai['ma'] ?? '');
         if ($ma !== '' && (string) ($tk['ma_nguoi_dung'] ?? '') !== '') {

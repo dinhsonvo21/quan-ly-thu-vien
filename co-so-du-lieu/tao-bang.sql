@@ -41,6 +41,12 @@ CREATE TABLE users (
     KEY idx_users_vai_tro (vai_tro, trang_thai)
 ) ENGINE=InnoDB;
 
+-- Tài khoản kiểm thử chuẩn cho TC-016 đến TC-018.
+INSERT INTO users (ma_nguoi_dung, ho_dem, ten, email, mat_khau_bam, vai_tro, trang_thai) VALUES
+('SVTEST001', 'An', 'Test', 'an.test@gmail.com', '$2y$10$VZvLssI1oGEKp2Ff4ytKWO7G.wjz8logw6oIwZDahviQjIDdE3alu', 'ban_doc', 'hoat_dong'),
+('TT-TEST', 'Thủ thư', 'Test', 'thuthu.test@qnu.edu.vn', '$2y$10$1nSgk96ofBKY6MMQIKRmv.4ciAqwQU5szdPcWfsfwUmLg/koWPXj6', 'thu_thu', 'hoat_dong'),
+('QT-TEST', 'Quản trị', 'Test', 'admin.test@qnu.edu.vn', '$2y$10$abhVZpDjmex7FlM5weZkrOsvlnsGeJUFaZOnnbUFAOFuu95BG.r7O', 'quan_tri', 'hoat_dong');
+
 -- ---------------------------------------------------------------------
 -- 2. categories — thể loại (SR-07 "Quản lý thể loại")
 -- ---------------------------------------------------------------------

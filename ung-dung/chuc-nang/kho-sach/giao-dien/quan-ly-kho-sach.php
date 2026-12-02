@@ -36,7 +36,7 @@ $den = $tu + count($ds) - 1;
 </div>
 
 <form method="get" action="<?= e(url('/quan-tri/kho-sach')) ?>" class="bo-loc-sach">
-    <input type="search" name="q" class="chon o-tim" value="<?= e($boLoc['tu_khoa']) ?>" placeholder="Tìm theo tên, mã sách, tác giả, ISBN" aria-label="Tìm sách">
+    <input type="search" name="q" class="chon o-tim" value="<?= e($boLoc['tu_khoa']) ?>" placeholder="Tên sách, tác giả, mã sách hoặc mã ISBN..." aria-label="Tìm sách">
     <select name="the_loai" class="chon" aria-label="Thể loại" onchange="this.form.submit()">
         <option value="">Tất cả thể loại</option>
         <?php foreach ($theLoai as $tl): ?>

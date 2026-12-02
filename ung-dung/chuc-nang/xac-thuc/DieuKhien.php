@@ -172,7 +172,16 @@ final class DieuKhien extends DieuKhienCoSo
 
         $this->flash('thanh_cong', 'Chào mừng bạn đã đăng nhập.');
         $vaiTro = (string) $nguoiDung['vai_tro'];
-        $this->chuyenHuong($vaiTro === VAI_TRO_BAN_DOC ? '/' : '/quan-tri');
+        if ($vaiTro === VAI_TRO_THU_THU || $vaiTro === VAI_TRO_QUAN_TRI) {
+            $this->chuyenHuong('/quan-tri');
+            return;
+        }
+        if ($vaiTro === VAI_TRO_BAN_DOC) {
+            $this->chuyenHuong('/');
+            return;
+        }
+        $this->flash('loi', 'Vai trò tài khoản không hợp lệ.');
+        $this->chuyenHuong('/dang-nhap');
     }
 
     public function dangXuat(): void
@@ -308,21 +317,4 @@ final class DieuKhien extends DieuKhienCoSo
         $this->chuyenHuong('/dang-nhap');
     }
 
-    /** Đăng nhập giả để xem giao diện: /dev/dang-nhap-nhanh/ban_doc | thu_thu | quan_tri */
-    public function dangNhapNhanh(string $vaiTro): void
-    {
-        if (!CauHinh::lay('ung-dung', 'che_do_go_loi', false)) {
-            TrangLoi::hien(404);
-        }
-        $mau = [
-            VAI_TRO_BAN_DOC  => ['id' => 1, 'ma' => 'SV2024001', 'ho_ten' => 'Nguyễn Trần Thị', 'email' => 'nguyenthi@example.com'],
-            VAI_TRO_THU_THU  => ['id' => 2, 'ma' => 'TT-002', 'ho_ten' => 'Nguyễn Đình Quân', 'email' => 'quan@qnu.edu.vn'],
-            VAI_TRO_QUAN_TRI => ['id' => 3, 'ma' => 'QT-001', 'ho_ten' => 'Võ Đình Sơn', 'email' => 'admin.son@qnu.edu.vn'],
-        ];
-        if (!isset($mau[$vaiTro])) {
-            TrangLoi::hien(404);
-        }
-        PhienLamViec::dangNhap($mau[$vaiTro] + ['vai_tro' => $vaiTro]);
-        $this->chuyenHuong($vaiTro === VAI_TRO_BAN_DOC ? '/' : '/quan-tri');
-    }
 }

@@ -66,7 +66,7 @@ FROM (
 -- ---------------------------------------------------------------------
 -- Bản sao. Trạng thái khớp SR-07 / SR-08 / SR-09:
 --   BK-001: 5 bản = 3 sẵn có + 1 đang mượn + 1 đang giữ chỗ   (popup SR-07)
---   BK-002: 8 bản, sẵn có 5                                    (SR-08 "Còn 5 / 8 bản")
+--   BK-002: 8 bản, không còn bản khả dụng (TC-025: không cho đặt trước)
 --   BK-003: hết sách; PM-2064 mượn bản BK-003-02               (SR-09)
 -- ---------------------------------------------------------------------
 INSERT INTO book_copies (ma_ban_sao, sach_id, trang_thai)
@@ -80,11 +80,11 @@ FROM (
   UNION ALL SELECT 'BK-002-01', 'BK-002', 'dang_muon'
   UNION ALL SELECT 'BK-002-02', 'BK-002', 'dang_giu'
   UNION ALL SELECT 'BK-002-03', 'BK-002', 'hong'
-  UNION ALL SELECT 'BK-002-04', 'BK-002', 'san_co'
-  UNION ALL SELECT 'BK-002-05', 'BK-002', 'san_co'
-  UNION ALL SELECT 'BK-002-06', 'BK-002', 'san_co'
-  UNION ALL SELECT 'BK-002-07', 'BK-002', 'san_co'
-  UNION ALL SELECT 'BK-002-08', 'BK-002', 'san_co'
+  UNION ALL SELECT 'BK-002-04', 'BK-002', 'dang_muon'
+  UNION ALL SELECT 'BK-002-05', 'BK-002', 'dang_muon'
+  UNION ALL SELECT 'BK-002-06', 'BK-002', 'hong'
+  UNION ALL SELECT 'BK-002-07', 'BK-002', 'mat'
+  UNION ALL SELECT 'BK-002-08', 'BK-002', 'dang_giu'
   UNION ALL SELECT 'BK-003-01', 'BK-003', 'mat'
   UNION ALL SELECT 'BK-003-02', 'BK-003', 'dang_muon'
   UNION ALL SELECT 'BK-004-01', 'BK-004', 'san_co'
